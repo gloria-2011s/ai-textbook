@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 디지털 교과서</title>
+<meta name="claude:search" content="중학생용 인공지능 단원 디지털 교과서. 6개 차시를 지하철 노선도처럼 따라가며 교과서 그림을 다시 그린 도해로 개념을 익히고, 확인 문제를 풀고, 엔트리 인공지능 실습 단계를 체크한다. 엔트리 로그인과 새 작품 만들기 버튼, 실험 기록표, 복사용 학습 데이터, 의견서 작성란, 단원 마무리 평가가 들어 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5b6470,#9aa4b2);--line:light-dark(#e3e6ea,#262c35);--card:light-dark(#f5f7fa,#161b22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--focus:#0a5cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Figtree,"Noto Sans KR",sans-serif;font-weight:900;line-height:1.15;margin:0}
+a{color:inherit}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);font-weight:700;text-decoration:none;cursor:pointer}
+.btn.go{background:var(--green);border-color:var(--green);color:#fff}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.hl{background:#ffd400;border-color:#ffd400;color:#111}
+.small{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px)}
+header strong{font-size:18px;font-weight:900}
+header nav{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<header>
+  <div class="wrap">
+    <strong>AI 디지털 교과서 · 4단원 인공지능</strong>
+    <nav>
+      <a class="btn hl" href="textbook.html" target="_blank" rel="noopener">교과서 원문 보기</a>
+      <a class="btn" href="https://playentry.org/signin" target="_blank" rel="noopener">엔트리 로그인</a>
+      <a class="btn go" href="https://playentry.org/ws/new" target="_blank" rel="noopener">엔트리 새 작품 만들기</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--card)}
+.hero h1{font-size:clamp(32px,5vw,50px);margin-bottom:10px}
+.hero p{max-width:62ch;margin:0 0 20px;color:var(--mute)}
+.metro{position:relative;display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));min-width:800px;padding-top:8px}
+.metro::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:42px;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--red) 0 20%,var(--blue) 20% 40%,var(--amber) 40% 60%,var(--green) 60% 80%,var(--red) 80%)}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 6px 6px;background:none;border:0;cursor:pointer;text-align:center}
+.st .dot{width:60px;height:60px;border-radius:50%;background:var(--bg);border:6px solid var(--c);display:grid;place-items:center;font:800 22px Figtree,sans-serif;z-index:1}
+.st[aria-current=true] .dot{background:var(--c);color:#fff;transform:scale(1.12)}
+.st b{font-size:15px;line-height:1.3}
+.st small{font-size:13px;color:var(--mute)}
+.st .bar{width:70%;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.st .bar i{display:block;height:100%;background:var(--c)}
+.tip{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
+.tip kbd{font:700 14px Figtree,sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:2px 8px;background:var(--bg)}
+</style>
+<section class="band hero">
+  <div class="wrap">
+    <h1>인공지능, 직접 만들며 배우기</h1>
+    <p>역을 하나씩 지나가면 단원이 끝나요. 그림으로 개념을 익히고, 확인 문제를 풀고, 엔트리에서 직접 만들어 보세요. 체크한 진도는 이 컴퓨터에 저장돼요.</p>
+    <div class="scroll"><div class="metro" id="metro"></div></div>
+    <div class="tip"><span>교과서와 엔트리를 나란히 보기:</span><span>이 창에서 <kbd>Windows</kbd> + <kbd>←</kbd></span><span>엔트리 창에서 <kbd>Windows</kbd> + <kbd>→</kbd></span></div>
+  </div>
+</section>
+
+<style>
+.lesson{border-top:12px solid var(--c)}
+.lhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.lhead h2{font-size:clamp(28px,4vw,42px)}
+.lhead .kicker{color:var(--c);font-weight:800;margin-bottom:6px}
+.goal{font-size:18px;font-weight:700;padding:16px 20px;border-radius:14px;background:var(--card);margin-bottom:32px}
+.goal span{color:var(--c)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+h3{font-size:22px;margin-bottom:14px}
+.cons{display:grid;gap:12px}
+.con{padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+.con b{display:block;font-size:17px}
+.con p{margin:4px 0 0}
+.con em{font-style:normal;font-size:13px;color:var(--mute)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--card);cursor:pointer}
+.steps input{width:22px;height:22px;margin-top:2px;accent-color:var(--c);flex:none}
+.steps input:checked+span{color:var(--mute);text-decoration:line-through}
+.open{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.code{margin-top:18px;padding:14px;border-radius:12px;background:var(--card)}
+.blk{display:inline-block;margin:3px 0;padding:6px 12px;border-radius:8px;color:#fff;font-size:15px;font-weight:700}
+.blk.start{background:#2fa84f}.blk.flow{background:#1b9ad6}.blk.ai{background:#0f9f8f}.blk.looks{background:#d9475f}.blk.var{background:#c44fb5}.blk.judge{background:#6a55d8}
+</style>
+<main id="lesson" class="band lesson"></main>
+
+<style>
+.quiz{display:grid;gap:16px}
+.q{padding:16px;border:1px solid var(--line);border-radius:14px}
+.q p{margin:0 0 10px;font-weight:700}
+.opts{display:grid;gap:6px}
+.opt{min-height:44px;text-align:left;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer}
+.opt.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--bg))}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.exp{margin-top:8px;font-size:15px}
+.tool{margin-top:32px;padding:20px;border-radius:16px;border:2px solid var(--c)}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:middle}
+td input{width:100%;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.chips span{padding:4px 10px;border-radius:999px;background:var(--card);font-size:14px}
+textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{min-height:84px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field>span{font-weight:700}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{display:flex;gap:6px;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.score{font-size:20px;font-weight:900;margin-top:12px}
+.msg{min-height:1.6em;font-weight:700;color:var(--green)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:32px}
+@media(max-width:860px){.figs{grid-template-columns:minmax(0,1fr)}}
+.fig{border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.fig.wide{grid-column:1/-1}
+.fig h4{margin:0;font-size:19px;font-weight:900}
+.fig .ref{font-size:13px;color:var(--mute)}
+.fig .cap{margin:0;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--card)}
+.fig .cap b{color:var(--c)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow.v{flex-direction:column;align-items:stretch}
+.ar{font-style:normal;font-weight:900;color:var(--c);text-align:center}
+.nd{flex:1 1 110px;padding:10px 12px;border-radius:12px;border:2px solid var(--k);background:color-mix(in srgb,var(--k) 10%,var(--bg))}
+.nd b{display:block;font-size:16px}
+.nd span{display:block;font-size:14px;color:var(--mute);line-height:1.4}
+.nd.dia{border-style:dashed;border-radius:28px;text-align:center}
+.fg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+@media(max-width:600px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.vs h5{margin:0 0 6px;font-size:16px}
+.fig svg{width:100%;max-width:520px;margin-inline:auto;height:auto;display:block}
+.fig svg text{font:700 13px Figtree,"Noto Sans KR",sans-serif;fill:var(--ink)}
+.split{display:flex;height:44px;border-radius:10px;overflow:hidden;font-weight:800;color:#fff}
+.split div{display:grid;place-items:center}
+.mock{border:2px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+.mock .top{background:#0f9f8f;color:#fff;padding:8px 12px;font-weight:800}
+.mock .body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;padding:12px}
+.cls{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px}
+.cls b{display:block}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;font-weight:900;margin-right:6px;vertical-align:middle}
+.bars{display:grid;gap:8px;position:relative}
+.bars .row{display:grid;grid-template-columns:4em minmax(0,1fr) 3em;gap:8px;align-items:center}
+.bars .tr{height:22px;border-radius:6px;background:var(--card);position:relative}
+.bars .tr i{display:block;height:100%;border-radius:6px;background:var(--c)}
+.bars .tr::after{content:"";position:absolute;left:80%;top:-4px;bottom:-4px;border-left:2px dashed var(--red)}
+.steps6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;counter-reset:s}
+@media(max-width:600px){.steps6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps6 div{counter-increment:s;padding:10px 8px;border-radius:12px;background:var(--card);font-weight:700;font-size:14px;text-align:center}
+.steps6 div::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;margin:0 auto 6px;border-radius:50%;background:var(--c);color:#fff}
+.steps6 div.hl{outline:3px solid var(--c)}
+details.terms{margin-bottom:32px;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.terms summary{cursor:pointer;font-weight:800;min-height:32px}
+</style>
+
+<style>
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <span class="small">정보 교과서 4단원 '인공지능'(150~195쪽)을 바탕으로 만들었어요. 블록 모양은 실제 엔트리와 조금 다를 수 있어요.</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="prev" type="button">이전 차시</button>
+      <button class="btn blue" id="next" type="button">다음 차시</button>
+    </div>
+  </div>
+</footer>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const VIEW='textbook.html';
+const C=['#e6261f','#0a5cff','#ffb400','#00a05a','#e6261f','#0a5cff'];
+const L=[
+{t:'인공지능이란 무엇일까?',s:'개념과 특성',pg:'154~159쪽',p0:154,goal:'인공지능의 개념과 특성을 설명하고, 인공지능 소프트웨어를 구별할 수 있다.',
+con:[['인공지능(AI)','인간의 지능(인지·학습·추론·판단)을 컴퓨팅 시스템으로 구현한 기술','154쪽'],['약인공지능과 강인공지능','약인공지능은 특정 일만 잘하는 AI(AI 스피커, 바둑 AI)이고, 강인공지능은 사람 수준의 지능을 가진 AI예요. 지금 우리 주변의 AI는 모두 약인공지능이에요.','155쪽'],['인공지능의 특성','인식(데이터로 세상을 알아봄) → 학습(데이터로 배움) → 추론(새 사실을 추측) → 행동(스스로 문제를 해결)','156쪽'],['기존 소프트웨어와 인공지능 소프트웨어','기존 소프트웨어는 사람이 정한 규칙대로만 움직여요. 인공지능 소프트웨어는 데이터로 학습해 스스로 규칙을 만들고, 상황이 바뀌면 규칙도 고쳐요.','158~159쪽']],
+steps:['[인공지능] 카테고리 → [인공지능 블록 불러오기]에서 음성 인식, 번역, 읽어주기를 추가해요','아래 블록처럼 한영 통역기를 만들어요','실행하고 마이크에 한국어로 말해 보세요','활동지에 인식·추론·행동이 각각 어느 블록인지 적어요','작품을 저장해요'],
+code:[['start','시작하기 버튼을 클릭했을 때',0],['looks','한국어로 말해 보세요! 을(를) 2초 동안 말하기',0],['ai','한국어 음성 인식하기',0],['looks','( 음성을 문자로 바꾼 값 )을(를) 한국어에서 영어로 번역한 값 을(를) 말하기',0],['ai','( 번역한 값 ) 읽어주고 기다리기',0]]},
+{t:'인공지능은 어떻게 배울까?',s:'학습과 시스템',pg:'160~161쪽',p0:160,goal:'인공지능의 학습 방법을 구분하고, 인공지능 시스템의 구성 원리를 설명할 수 있다.',
+con:[['학습','새로운 사실을 예측하려고 데이터에서 규칙성을 찾는 과정','160쪽'],['지도학습','정답(레이블)이 있는 데이터로 배우고, 새 문제의 답을 예측해요','160쪽'],['비지도학습','정답 없이 데이터만 보고 비슷한 것끼리 그룹으로 묶어요','160쪽'],['강화 학습','행동에 상(+)과 벌(−)을 받으며 가장 많은 보상을 얻는 방법을 찾아요','160쪽'],['인공지능 시스템의 구성 원리','데이터 → 학습 → 모델 생성 → 새로운 데이터 입력 → 결과 출력','161쪽'],['AI로 문제를 해결하는 6단계','① 문제 발견·정의 ② 데이터 수집·분류 ③ 인공지능 모델 생성 ④ 알고리즘 설계 ⑤ 프로그래밍 ⑥ 실행 및 평가','161쪽']],
+steps:['[인공지능 모델 학습하기] → 분류: 이미지 를 골라 모델 이름을 적어요','클래스 3개(가위, 바위, 보)를 만들어요','웹캠으로 클래스마다 손 사진을 여러 장 찍어요. 손 위치와 각도를 바꿔 가며 찍어요','[모델 학습하기]를 누르고, 오른쪽 결과 창에서 손 모양을 보여 주며 테스트해요','아래 블록으로 프로그램을 만들고 실행해요','내 모델에서 데이터·레이블·모델·새로운 데이터·결과가 무엇이었는지 적어요'],
+code:[['start','시작하기 버튼을 클릭했을 때',0],['flow','계속 반복하기',0],['ai','학습한 모델로 분류하기',1],['looks','( 분류 결과 ) 을(를) 말하기',1]]},
+{t:'데이터가 AI를 바꾼다',s:'데이터의 중요성',pg:'166~169쪽',p0:166,goal:'인공지능 학습에서 데이터의 중요성을 설명하고, 학습 데이터를 수집해 분류할 수 있다.',
+con:[['데이터의 중요성','학습 데이터가 잘못되면 잘못된 결과를 내는 모델이 만들어져요. 데이터는 AI의 성능과 바로 이어져요.','166쪽'],['레이블','데이터가 무엇인지 알려 주는 정보(이 사진은 \'개\')','166쪽'],['훈련 데이터와 테스트 데이터','훈련 데이터로 배우고, 학습에 쓰지 않은 테스트 데이터로 정확도를 확인해요. 보통 8:2나 7:3으로 나눠요.','167~168쪽'],['데이터 수집할 때 유의 사항','충분한 양 · 높은 품질 · 다양한 상황 · 레이블 간 균형 · 개인정보와 저작권 지키기','168쪽']],
+steps:['그림판으로 실험 A용 도형을 그려요: 초록 삼각형 8장, 분홍 사각형 8장','분류: 이미지 모델 A를 만들어 학습시켜요 (클래스: 삼각형, 사각형)','테스트용으로 분홍 삼각형과 초록 사각형을 그려 넣어 보고, 결과를 아래 기록표에 적어요','실험 B용으로 여러 색이 섞인 삼각형 8장, 사각형 8장을 그려 모델 B를 학습시켜요','같은 테스트 도형으로 모델 B를 확인하고 기록해요','"모델 A가 실제로 배운 기준은 모양일까, 색일까?"에 답해요'],
+code:[]},
+{t:'글을 이해하는 AI 만들기',s:'텍스트 분류',pg:'170~175쪽',p0:170,goal:'텍스트 데이터로 인공지능 모델을 만들고 프로그램에 적용할 수 있다.',
+con:[['인공지능 모델을 만드는 4단계','데이터 준비 → 모델 선정 → 모델 훈련 및 개선 → 모델 적용 및 관리','170쪽'],['자연어 처리','컴퓨터가 사람의 말과 글을 알아듣고 분석하는 인공지능 기술','156쪽'],['신뢰도','AI가 분류 결과를 얼마나 확신하는지 나타내는 값. 너무 낮으면 "잘 모르겠다"로 처리할 수 있어요.','171, 173쪽']],
+steps:['[인공지능 모델 학습하기] → 분류: 텍스트 를 골라요','클래스 3개(긍정, 부정, 중립)를 만들어요','아래 문장을 복사해 클래스마다 넣고, 내 문장도 3개 이상 더 써요','모델을 학습시키고, 학습에 쓰지 않은 문장 5개로 테스트해요','아래 블록으로 프로그램을 만들어요','틀린 문장이 있으면 훈련 데이터를 보완해 다시 학습시켜요'],
+code:[['start','시작하기 버튼을 클릭했을 때',0],['ai','대답 숨기기',0],['ai','영화의 리뷰를 입력해 주세요. 을(를) 묻고 대답 기다리기',0],['ai','( 대답 ) 을(를) 학습한 모델로 분류하기',0],['judge','만일 〈 분류 결과가 긍정 인가? 〉 (이)라면',0],['looks','긍정적인 리뷰이군요! 을(를) 4초 동안 말하기',1],['judge','아니면 · 만일 〈 분류 결과가 부정 인가? 〉 (이)라면',0],['looks','부정적인 리뷰이군요! 을(를) 4초 동안 말하기',1],['judge','아니면',0],['looks','중립적인 리뷰이군요! 을(를) 4초 동안 말하기',1]]},
+{t:'AI 무인 결제 프로그램',s:'문제 해결',pg:'177~179쪽',p0:177,goal:'인공지능으로 해결할 수 있는 문제를 판단하고, 인공지능 시스템을 만들어 문제 해결에 적용할 수 있다.',
+con:[['AI로 해결하기 쉬운 문제','데이터가 많은 문제 · 여러 변수를 고려해 가장 좋은 방법을 찾는 문제 · 데이터로 예측하거나 분류하는 문제','178쪽'],['AI로 해결할 수 없는 문제','주사위 결과처럼 데이터에 규칙이 없는 문제는 AI도 예측할 수 없어요','179쪽'],['컴퓨터 비전','컴퓨터가 이미지나 영상에서 의미 있는 정보를 뽑아내는 기술. 바코드 없는 무인 매장의 핵심이에요.','172쪽']],
+steps:['책상 위 물건 3개를 고르고 아래 가격표를 채워요','분류: 이미지 모델을 만들어요. 물건마다 각도와 배경을 바꿔 찍고, \'물건 없음\' 클래스도 만들어요','변수 \'총금액\'을 만들어요','아래 블록으로 프로그램을 만들어요','신뢰도 값을 말하기 블록으로 먼저 띄워 보고, 기준값을 내가 정해요','잘못 계산된 경우를 하나 찾아 원인이 데이터·기준값·알고리즘 중 무엇인지 적어요'],
+code:[['start','시작하기 버튼을 클릭했을 때',0],['var','총금액 을(를) 0 (으)로 정하기',0],['flow','계속 반복하기',0],['ai','학습한 모델로 분류하기',1],['judge','만일 〈 ( 분류 결과에 대한 신뢰도 ) ≥ 기준값 〉 (이)라면',1],['var','분류 결과에 맞는 가격을 총금액 에 더하기',2],['looks','○○은 ○○원입니다. 을(를) 말하기',2],['ai','더 계산할까요? (예/아니오) 을(를) 묻고 대답 기다리기',1],['judge','만일 〈 대답 = 아니오 〉 (이)라면',1],['looks','결제할 총금액은 ( 총금액 )원입니다. 을(를) 말하기',2],['flow','모든 코드 멈추기',2]]},
+{t:'공정하고 안전한 AI',s:'인공지능 윤리',pg:'184~192쪽',p0:184,goal:'데이터 윤리가 필요한 이유를 설명하고, 인공지능 활용에서 생기는 문제의 해결 방안을 근거를 들어 제시할 수 있다.',
+con:[['데이터 윤리','개인정보·사생활 보호 · 출처가 분명한 데이터 · 안전한 관리와 목적 외 사용 금지 · 다양성과 대표성 반영','184쪽'],['데이터 편향','한쪽으로 치우친 데이터로 배운 AI는 치우친 결과를 내요. 흰 가운 입은 남자는 의사, 여자는 간호사라고 판단하는 AI가 그 예예요.','185쪽'],['사례: 이루다와 COMPAS','이루다는 동의 없이 수집한 대화로 학습해 개인정보가 유출됐고, COMPAS는 인종에 따라 재범 위험을 다르게 판정했어요','186쪽'],['법적·사회적·윤리적 문제','법적: 개인정보·저작권 위반 · 사회적: 편견과 불평등 심화 · 윤리적: 믿기 어려운 AI','186쪽'],['인간성을 위한 AI와 3대 원칙','AI는 사람을 위한 도구예요. 인간 존엄성 원칙 · 사회의 공공선 원칙 · 기술의 합목적성 원칙','189쪽']],
+steps:['3차시 실험 기록표를 다시 보고, 도형 대신 사람 얼굴이었다면 어떤 문제가 생길지 생각해요','아래 의견서에서 사례 하나와 관점 하나를 골라요','문제 → 해결 방안 → 근거 순서로 써요','완성한 의견서를 복사해 제출해요','단원 마무리 평가를 풀어요'],
+code:[]}];
+
+const Q=[
+{l:0,q:'지금 우리가 쓰는 AI 스피커와 번역기는 어떤 인공지능일까요?',o:['약인공지능','강인공지능'],a:0,e:'특정한 일만 잘하는 인공지능이라 약인공지능이에요.'},
+{l:0,q:'인공지능의 특성이 아닌 것은?',o:['데이터 없이 학습한다','주변 상황을 인식한다','새로운 사실을 추론한다','문제 해결 방법을 찾아 실행한다'],a:0,e:'인공지능은 반드시 데이터로 학습해요.'},
+{l:0,q:'인공지능 소프트웨어에 대한 설명으로 옳은 것은?',o:['사람이 정한 규칙대로만 움직인다','데이터로 학습해 스스로 규칙을 만든다','환경이 바뀌면 사람이 다시 프로그래밍해야만 한다'],a:1,e:'규칙을 사람이 아니라 데이터에서 스스로 찾는 것이 핵심이에요.'},
+{l:1,q:'2차시 가위바위보 인식기는 어떤 학습 방법일까요?',o:['지도학습','비지도학습','강화 학습'],a:0,e:'"가위·바위·보"라는 정답(레이블)을 붙인 사진으로 배웠으니 지도학습이에요.'},
+{l:1,q:'문제 발견·정의 → 데이터 수집·분류 → ( ㉠ ) → 알고리즘 설계 → ( ㉡ ) → 실행 및 평가',o:['㉠ 인공지능 모델 생성, ㉡ 프로그래밍','㉠ 프로그래밍, ㉡ 인공지능 모델 생성','㉠ 실행 및 평가, ㉡ 프로그래밍'],a:0,e:'모델을 먼저 만들고, 그 모델을 쓰는 프로그램을 짜요.'},
+{l:2,q:'훈련 데이터와 테스트 데이터를 똑같이 쓰면 어떤 문제가 생길까요?',o:['학습이 아예 안 된다','처음 보는 데이터도 잘 맞히는지 알 수 없다','데이터가 부족해진다'],a:1,e:'이미 본 문제로 시험을 보는 것과 같아서 정확도가 실제보다 높게 나와요.'},
+{l:2,q:'모델 A가 분홍 삼각형을 사각형이라고 한 까닭은?',o:['삼각형 데이터가 너무 많아서','분홍색은 모두 사각형이라 모양보다 색을 기준으로 배웠기 때문에','테스트 데이터가 부족해서'],a:1,e:'데이터가 색에 치우쳐 있어서 생긴 데이터 편향이에요.'},
+{l:3,q:'AI가 분류 결과를 얼마나 확신하는지 나타내는 값은?',o:['레이블','신뢰도','클래스'],a:1,e:'신뢰도가 낮으면 "잘 모르겠어요"로 처리하는 것이 좋아요.'},
+{l:4,q:'인공지능으로 해결하기 어려운 문제는?',o:['사진 속 물건 알아보기','주사위를 던졌을 때 나올 눈 예측하기','댓글이 악성인지 분류하기'],a:1,e:'주사위 결과에는 데이터에서 찾을 규칙이 없어요.'},
+{l:5,q:'인공지능의 사회적 역할과 가치로 옳지 않은 것은?',o:['소외 계층을 보호해야 한다','공동체 발전에 기여해야 한다','경제적 가치에 의해서만 발전해야 한다','윤리 기준에 따라 활용되어야 한다'],a:2,e:'돈만 따지는 AI는 사회에 부작용을 낳을 수 있어요.'}];
+
+const REV={긍정:['정말 감동적인 영화였어요','배우들 연기가 최고예요','시간 가는 줄 모르고 봤어요','또 보고 싶은 영화예요','음악이 너무 아름다웠어요','친구에게 꼭 추천하고 싶어요','웃음이 끊이지 않았어요','결말이 완벽했어요','영상이 정말 멋져요','기대보다 훨씬 재미있었어요'],부정:['너무 지루해서 졸았어요','결말이 실망스러웠어요','돈이 아까운 영화예요','내용이 이해가 안 돼요','연기가 너무 어색했어요','다시는 보고 싶지 않아요','이야기가 너무 뻔했어요','시간 낭비였어요','중간에 나가고 싶었어요','기대했는데 별로였어요'],중립:['전형적인 액션 영화입니다','상영 시간은 2시간이에요','주말에 가족과 봤어요','원작 소설이 있는 영화예요','주인공은 고등학생이에요','배경은 서울이에요','시리즈의 두 번째 작품이에요','저녁 7시에 봤어요','극장에 사람이 많았어요','자막으로 봤어요']};
+
+const G='#00a05a',P='#ff6fa8',BR='#b5651d',GR='#8a94a3',RD='#e6261f';
+const nd=(t,s,k,cl)=>`<div class="nd${cl?' '+cl:''}" style="--k:${k||'var(--c)'}"><b>${t}</b>${s?`<span>${s}</span>`:''}</div>`;
+const flow=(a,v)=>`<div class="flow${v?' v':''}">`+a.map((x,i)=>(i?`<i class="ar">${v?'↓':'→'}</i>`:'')+nd(...x)).join('')+'</div>';
+const grid=(a,n)=>`<div class="fg" style="--n:${n}">${a.map(x=>nd(...x)).join('')}</div>`;
+const vs=(a,b)=>`<div class="vs"><div><h5>${a[0]}</h5>${flow(a[1],1)}</div><div><h5>${b[0]}</h5>${flow(b[1],1)}</div></div>`;
+const tri=(x,y,c)=>`<polygon points="${x},${y-18} ${x+20},${y+16} ${x-20},${y+16}" fill="${c}"/>`;
+const sq=(x,y,c)=>`<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="3" fill="${c}"/>`;
+const dot=(x,y,c,t)=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}"/>`+(t?`<text x="${x}" y="${y+28}" text-anchor="middle" style="font-size:11px">${t}</text>`:'');
+const arw=(x1,x2,y)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--c)" stroke-width="4"/><polygon points="${x2},${y-7} ${x2+10},${y} ${x2},${y+7}" fill="var(--c)"/>`;
+const box=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--card)" stroke="var(--c)" stroke-width="2"/><text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle">${t}</text>`;
+const person=(x,hair,lab,ai)=>`${hair?`<path d="M${x-18} 32 Q${x} -4 ${x+18} 32 L${x+20} 60 L${x-20} 60 Z" fill="#5a3b2a"/>`:''}<circle cx="${x}" cy="28" r="16" fill="#f1c7a3"/>${hair?'':`<path d="M${x-16} 22 Q${x} 4 ${x+16} 22" fill="#2b2b2b"/>`}<path d="M${x-28} 58 Q${x} 44 ${x+28} 58 L${x+34} 130 L${x-34} 130 Z" fill="#fff" stroke="var(--ink)" stroke-width="2"/><line x1="${x}" y1="52" x2="${x}" y2="130" stroke="var(--ink)" stroke-width="1.5"/><text x="${x}" y="150" text-anchor="middle">${lab}</text><rect x="${x-34}" y="160" width="68" height="28" rx="14" fill="var(--c)"/><text x="${x}" y="179" text-anchor="middle" style="fill:#fff">AI: ${ai}</text>`;
+const F=[
+[{t:'인간의 지능을 흉내 내는 AI',r:'그림 Ⅳ-1',p:154,b:grid([['인지','어떤 사실을 분명히 알아봄'],['학습','새로운 지식을 얻음'],['추론','근거로 새 사실을 추측'],['판단','기준에 따라 결정']],4),c:'이 네 가지 능력을 컴퓨터로 구현한 기술이 <b>인공지능</b>이에요.'},
+ {t:'인공지능의 네 가지 특성',r:'그림 Ⅳ-3',p:156,b:flow([['인식','데이터를 모아 세상을 이해'],['학습','기존 데이터로 배움'],['추론','새 사실을 추측'],['행동','스스로 해결하고 결과를 만듦']]),c:'영화 추천: 본 영화 기록 <b>인식</b> → 취향 <b>학습</b> → 좋아할 영화 <b>추론</b> → 추천 목록 <b>행동</b>'},
+ {t:'기존 소프트웨어 vs 인공지능 소프트웨어',r:'그림 Ⅳ-4, Ⅳ-5',p:158,w:1,b:vs(['기존 소프트웨어',[['데이터 입력','새로 올라온 댓글'],['사람이 정한 규칙','"목록에 있는 혐오 표현이면 차단"','var(--mute)'],['결과','목록에 없는 새 표현은 못 막음',RD]]],['인공지능 소프트웨어',[['데이터 + 정답으로 학습','악성 댓글과 정상 댓글'],['스스로 규칙을 만듦','새 표현도 학습해서 규칙을 고침'],['결과','처음 보는 악성 댓글도 차단',G]]]),c:'핵심은 <b>규칙을 누가 만드느냐</b>예요. 기존은 사람이, 인공지능은 데이터에서 스스로 만들어요.'},
+ {t:'약인공지능 vs 강인공지능',r:'155쪽',p:155,b:grid([['약인공지능','특정 일만 잘함 · AI 스피커, 바둑 AI, 번역기'],['강인공지능','사람 수준의 지능 · 영화 속 인간형 로봇','var(--mute)']],2),c:'지금 우리 주변의 AI는 모두 <b>약인공지능</b>이에요.'}],
+[{t:'인공지능의 세 가지 학습 방법',r:'그림 Ⅳ-6',p:160,w:1,b:`<div class="fg" style="--n:3">
+ <div><svg viewBox="0 0 220 130">${dot(25,30,BR,'닭')}${dot(65,30,BR,'닭')}${dot(25,85,GR,'비둘기')}${dot(65,85,GR,'비둘기')}${arw(92,120,57)}${box(138,35,72,44,'닭!')}<text x="174" y="100" text-anchor="middle" style="font-size:11px">새 사진 예측</text></svg>${nd('지도학습','정답(레이블)이 붙은 데이터로 배워 새 문제의 답을 예측')}</div>
+ <div><svg viewBox="0 0 220 130">${dot(20,25,BR)}${dot(60,40,GR)}${dot(35,70,GR)}${dot(70,95,BR)}${dot(20,110,BR)}${arw(92,120,65)}<circle cx="160" cy="38" r="30" fill="none" stroke="var(--c)" stroke-dasharray="5 4" stroke-width="2"/>${dot(150,38,BR)}${dot(172,38,BR)}<circle cx="160" cy="100" r="26" fill="none" stroke="var(--c)" stroke-dasharray="5 4" stroke-width="2"/>${dot(150,100,GR)}${dot(172,100,GR)}<text x="205" y="42">A</text><text x="200" y="104">B</text></svg>${nd('비지도학습','정답 없이 비슷한 것끼리 그룹으로 묶음')}</div>
+ <div><svg viewBox="0 0 220 130">${box(70,45,80,44,'AI')}<text x="110" y="22" text-anchor="middle" style="fill:${G}">+1점 잘했어</text><line x1="110" y1="28" x2="110" y2="42" stroke="${G}" stroke-width="4"/><text x="110" y="124" text-anchor="middle" style="fill:${RD}">−1점 틀렸어</text><line x1="110" y1="92" x2="110" y2="108" stroke="${RD}" stroke-width="4"/></svg>${nd('강화 학습','상과 벌을 받으며 보상이 가장 큰 방법을 찾음')}</div></div>`,c:'구분 기준은 <b>정답(레이블)이 있느냐</b>, 그리고 <b>보상을 주느냐</b>예요.'},
+ {t:'인공지능 시스템의 구성 원리',r:'그림 Ⅳ-7',p:161,b:`<span class="ref">① 만들 때</span>${flow([['데이터','가위·바위·보 사진'],['학습',''],['인공지능 모델','']])}<span class="ref">② 쓸 때</span>${flow([['새로운 데이터','처음 보는 손 모양'],['모델이 처리',''],['결과','"보입니다"',G]])}`,c:'모델은 <b>데이터로 학습해서 만든 프로그램</b>이에요. 한 번 만들면 새 데이터에 계속 쓸 수 있어요.'},
+ {t:'AI로 문제를 해결하는 6단계',r:'그림 Ⅳ-8',p:161,b:`<div class="steps6">${['문제 발견·정의','데이터 수집·분류','인공지능 모델 생성','알고리즘 설계','프로그래밍','실행 및 평가'].map((s,i)=>`<div class="${i===2?'hl':''}">${s}</div>`).join('')}</div>`,c:'엔트리의 [인공지능 모델 학습하기]가 <b>③ 모델 생성</b> 단계예요.'}],
+[{t:'데이터가 치우치면 생기는 일',r:'그림 Ⅳ-9',p:166,w:1,b:`<svg viewBox="0 0 360 140"><text x="10" y="14">학습한 데이터</text>${tri(30,45,G)}${tri(80,45,G)}<text x="125" y="52">삼각형</text>${sq(30,105,P)}${sq(80,105,P)}<text x="125" y="110">사각형</text>${arw(175,205,75)}<text x="232" y="35" text-anchor="middle">새 도형</text>${tri(232,75,P)}<text x="300" y="70" text-anchor="middle" style="fill:${RD}">"사각형이에요"</text><text x="300" y="92" text-anchor="middle" style="fill:${RD}">틀림</text></svg>`,c:'초록 삼각형, 분홍 사각형만 배운 AI는 <b>모양이 아니라 색</b>으로 구분하게 돼요. 3차시 실험으로 직접 확인해요.'},
+ {t:'데이터 수집과 분류 과정',r:'그림 Ⅳ-10',p:168,b:flow([['데이터 수집','사과·오렌지 사진'],['레이블별 분류','사과 | 오렌지'],['훈련 / 테스트로 나누기','']])+`<div class="split"><div style="flex:8;background:var(--c)">훈련 데이터 80%</div><div style="flex:2;background:var(--ink);color:var(--bg)">테스트 20%</div></div>`,c:'훈련 데이터는 <b>공부하는 문제집</b>, 테스트 데이터는 <b>처음 보는 시험지</b>예요. 보통 8:2나 7:3으로 나눠요.'},
+ {t:'데이터를 모을 때 지킬 다섯 가지',r:'168쪽',p:168,b:grid([['① 충분한 양',''],['② 높은 품질','잘못된 데이터 빼기'],['③ 다양한 상황','각도, 배경, 조명'],['④ 레이블 간 균형','한쪽만 많지 않게'],['⑤ 법과 윤리','개인정보, 저작권']],2),c:'모델 A는 <b>③ 다양한 상황</b>을 지키지 않아서 틀렸어요.'}],
+[{t:'인공지능 모델을 만드는 4단계',r:'그림 Ⅳ-11',p:170,w:1,b:flow([['데이터 준비','훈련·테스트 데이터'],['모델 선정','이미지? 텍스트? 소리?'],['모델 훈련 및 개선','테스트하고 데이터 보완'],['모델 적용 및 관리','프로그램에 넣어 쓰기']]),c:'③ 단계는 한 번에 끝나지 않아요. <b>테스트 → 데이터 보완 → 다시 학습</b>을 반복해요.'},
+ {t:'엔트리에서 텍스트 모델 만들기',r:'그림 Ⅳ-12, Ⅳ-18',p:171,b:`<div class="mock"><div class="top"><span class="num" style="background:#fff;color:#0f9f8f">1</span>모델 이름: 영화 리뷰 분류기</div><div class="body"><div><div class="ref"><span class="num">2</span>클래스와 데이터</div><div class="cls"><b>긍정</b>정말 감동적인 영화였어요, 또 보고 싶어요…</div><div class="cls"><b>부정</b>너무 지루해서 졸았어요…</div><div class="cls"><b>중립</b>상영 시간은 2시간이에요…</div><span class="btn go" style="min-height:36px"><span class="num" style="background:#fff;color:${G}">3</span>모델 학습하기</span></div><div><div class="ref"><span class="num">4</span>결과 확인</div><div class="cls">아주 감동적인 영화였어요</div><div class="cls"><b>긍정</b>신뢰도 86%</div></div></div></div>`,c:'① 이름 → ② 클래스·데이터 → ③ 학습 → ④ 테스트 순서예요.'},
+ {t:'신뢰도: AI가 얼마나 확신할까?',r:'171, 173쪽',p:173,b:`<div class="bars">${[['긍정',86],['중립',10],['부정',4]].map(x=>`<div class="row"><b>${x[0]}</b><div class="tr"><i style="width:${x[1]}%"></i></div><span>${x[1]}%</span></div>`).join('')}</div><span class="ref">빨간 점선 = 내가 정한 기준값 80% (예시 값)</span>`,c:'기준값보다 낮으면 "잘 모르겠어요"로 처리하면 <b>틀린 답을 덜 말해요</b>.'},
+ {t:'모델을 쓰는 엔트리 블록 4개',r:'171쪽',p:171,b:`<div class="flow v">${[['ai','학습한 모델로 분류하기','데이터를 모델에 넣어 분류'],['ai','분류 결과','모델이 고른 클래스 이름'],['ai','( 긍정 )에 대한 신뢰도','그 클래스일 확률'],['judge','분류 결과가 ( 긍정 ) 인가?','참 / 거짓']].map(x=>`<div><span class="blk ${x[0]}">${x[1]}</span> <span class="small">${x[2]}</span></div>`).join('')}</div>`,c:'조건문에는 <b>분류 결과가 ○○ 인가?</b> 블록을 가장 많이 써요.'}],
+[{t:'AI로 해결하기 쉬운 문제',r:'그림 Ⅳ-24',p:178,b:grid([['데이터가 많은 문제',''],['여러 변수 속 최선 찾기',''],['예측·분류하는 문제','']],3)+grid([['언어의 의미 이해하기','데이터가 많고 규칙이 복잡함 · 해결 가능',G],['주사위 결과 예측하기','데이터에 규칙이 없음 · 해결 불가',RD]],2),c:'사람이 규칙을 다 쓰기 어렵지만 <b>데이터에는 패턴이 있는</b> 문제가 AI에 맞아요.'},
+ {t:'무인 결제 프로그램 순서도',r:'그림 Ⅳ-15 방식',p:177,b:flow([['시작','총금액 = 0'],['학습한 모델로 분류하기',''],['신뢰도 ≥ 기준값?','아니면 다시 분류','var(--c)','dia'],['총금액에 가격 더하기','"샤프는 1,500원입니다"'],['더 계산할까요?','예 → 다시 분류','var(--c)','dia'],['총금액 말하기','"결제할 총금액은 5,000원"',G]],1),c:'점선 상자는 <b>조건(만일)</b>, 다시 돌아가는 부분은 <b>반복</b>이에요.'},
+ {t:'AI로 사회 문제를 해결한 사례',r:'그림 Ⅳ-25',p:179,w:1,b:grid([['범죄 예방 CCTV','이미지 데이터'],['악성 댓글 차단','텍스트 데이터'],['질병 예측','유전자 데이터'],['불법 벌목 감지','소리 데이터']],4),c:'우리가 배운 <b>이미지·텍스트·소리 분류</b>가 실제로 이렇게 쓰여요.'}],
+[{t:'데이터 윤리 네 가지',r:'그림 Ⅳ-26',p:184,b:grid([['개인정보 보호','수집·활용할 때 사생활 지키기'],['출처가 분명한 데이터',''],['안전한 관리','목적 외로 쓰지 않기'],['다양성과 대표성','한쪽에 치우치지 않게']],2),c:'AI 스피커가 내 일정을 <b>허락 없이 저장한다면?</b> 데이터 윤리가 필요한 이유예요.'},
+ {t:'옷은 같은데 왜 다르게 볼까?',r:'그림 Ⅳ-27',p:185,b:`<svg viewBox="0 0 300 195">${person(80,0,'흰 가운 · 남자','의사')}${person(220,1,'흰 가운 · 여자','간호사')}</svg>`,c:'과거의 편견이 담긴 데이터로 배우면 AI도 <b>편견을 그대로 따라 해요</b>.'},
+ {t:'두 가지 실제 사례',r:'186쪽',p:186,b:vs(['AI 챗봇 이루다',[['무슨 일?','동의 없이 모은 실제 대화 100억 건 이상으로 학습'],['어떤 문제?','개인정보 유출 → 법적 문제',RD]]],['COMPAS 알고리즘',[['무슨 일?','재범 가능성을 AI로 평가'],['어떤 문제?','흑인에게 더 높은 위험도 → 사회적 문제',RD]]])},
+ {t:'인간성을 위한 인공지능 3대 원칙',r:'그림 Ⅳ-29',p:189,b:`<div style="text-align:center;font-weight:900;font-size:18px;padding:10px;border-radius:999px;background:var(--c);color:#fff">인간성을 위한 인공지능</div>`+grid([['인간 존엄성','생명과 건강을 해치지 않기'],['사회의 공공선','많은 사람의 행복, 약자 보호'],['기술의 합목적성','사람에게 필요한 도구로']],3)+`<div class="chips">${['인권 보장','프라이버시 보호','다양성 존중','침해 금지','공공성','연대성','데이터 관리','책임성','안전성','투명성'].map(s=>`<span>${s}</span>`).join('')}</div>`,c:'아래 칩 10개가 원칙을 지키기 위한 <b>10대 핵심 요건</b>이에요.'}]];
+
+let S={};try{S=JSON.parse(localStorage.getItem('aitb-v1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('aitb-v1',JSON.stringify(S))}catch(e){}};
+let cur=0;
+const done=i=>L[i].steps.filter((_,j)=>S['s'+i+'-'+j]).length;
+
+function metro(){
+  document.getElementById('metro').innerHTML=L.map((x,i)=>`<button class="st" type="button" data-i="${i}" style="--c:${C[i]}" aria-current="${i===cur}"><span class="dot">${i+1}</span><b>${x.s}</b><small>${done(i)}/${x.steps.length} 완료</small><span class="bar"><i style="width:${done(i)/x.steps.length*100}%"></i></span></button>`).join('');
+}
+
+function quiz(list,id){
+  return `<div class="quiz" id="${id}">`+list.map(k=>{const x=Q[k];return `<div class="q" data-k="${k}"><p>${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="exp"></div></div>`}).join('')+`</div>`;
+}
+
+function tool(i){
+  if(i===2){const rows=['모델 A · 분홍 삼각형','모델 A · 초록 사각형','모델 B · 분홍 삼각형','모델 B · 초록 사각형'];
+    return `<div class="tool"><h3>실험 기록표</h3><div class="scroll"><table class="stack"><thead><tr><th>모델 · 테스트 도형</th><th>분류 결과</th><th>신뢰도</th></tr></thead><tbody>${rows.map((r,j)=>`<tr><td>${r}</td><td><input id="r${j}a" data-key="r${j}a" placeholder="삼각형 / 사각형"></td><td><input id="r${j}b" data-key="r${j}b" placeholder="예: 0.92"></td></tr>`).join('')}</tbody></table></div><div class="field" style="margin-top:14px"><span>모델 A가 실제로 배운 기준은 무엇이었을까요?</span><textarea id="r-why" data-key="r-why"></textarea></div><p class="small">6차시에 다시 써요. 이 컴퓨터에 자동 저장돼요.</p></div>`}
+  if(i===3){return `<div class="tool"><h3>복사해서 쓰는 리뷰 문장</h3><p class="small">수업용 예시 문장이에요. 엔트리 텍스트 클래스에 붙여 넣은 뒤 문장이 하나씩 잘 나뉘었는지 확인하세요.</p>${Object.entries(REV).map(([k,v])=>`<div style="margin-top:14px"><b>${k}</b> <button class="btn" type="button" data-copy="${k}" style="min-height:36px;margin-left:8px">${k} 문장 복사</button><div class="chips">${v.map(s=>`<span>${s}</span>`).join('')}</div></div>`).join('')}<div class="msg" id="cmsg" aria-live="polite"></div></div>`}
+  if(i===4){return `<div class="tool"><h3>내 매장 가격표</h3><div class="scroll"><table class="stack"><thead><tr><th>번호</th><th>물건(클래스 이름)</th><th>가격(원)</th></tr></thead><tbody>${[0,1,2].map(j=>`<tr><td>${j+1}</td><td><input id="p${j}n" data-key="p${j}n" placeholder="예: 샤프"></td><td><input id="p${j}p" data-key="p${j}p" inputmode="numeric" placeholder="예: 1500"></td></tr>`).join('')}</tbody></table></div><div class="field" style="margin-top:14px"><span>내가 정한 신뢰도 기준값과 이유</span><textarea id="p-th" data-key="p-th"></textarea></div><div class="field"><span>잘못 계산된 경우와 원인</span><textarea id="p-err" data-key="p-err"></textarea></div></div>`}
+  if(i===5){const cs=['얼굴 보정 앱: SNS에서 모은 젊은 남성 얼굴 1,000장으로 학습 (187쪽)','자율주행차 사고: 시스템 오류로 인도를 걷던 사람이 다침 (191쪽)'];
+    return `<div class="tool"><h3>나의 의견서</h3><div class="field"><span>사례</span><select id="o-case" data-key="o-case">${cs.map(c=>`<option>${c}</option>`).join('')}</select></div><div class="field"><span>관점</span><div class="radios">${['법적','사회적','윤리적'].map(v=>`<label><input type="radio" name="view" value="${v}" data-key="o-view"> ${v} 관점</label>`).join('')}</div></div><div class="field"><span>무엇이 문제인가요?</span><textarea id="o-p" data-key="o-p"></textarea></div><div class="field"><span>어떻게 해결할까요?</span><textarea id="o-s" data-key="o-s"></textarea></div><div class="field"><span>그렇게 생각하는 근거는?</span><textarea id="o-r" data-key="o-r"></textarea></div><button class="btn blue" type="button" id="o-copy">의견서 전체 복사</button><div class="msg" id="omsg" aria-live="polite"></div></div>
+    <div class="tool"><h3>단원 마무리 평가</h3>${quiz(Q.map((_,k)=>k),'final')}<div class="score" id="score">10문제 중 0문제 맞혔어요</div></div>`}
+  return '';
+}
+
+function render(){
+  const x=L[cur],m=document.getElementById('lesson');
+  m.style.setProperty('--c',C[cur]);
+  m.innerHTML=`<div class="wrap"><div class="lhead"><div><div class="kicker">${cur+1}차시 · 교과서 ${x.pg}</div><h2>${x.t}</h2></div><a class="btn hl" href="${VIEW}#b${x.p0}" target="_blank" rel="noopener">교과서 ${x.p0}쪽 원문 보기</a></div>
+  <div class="goal"><span>학습 목표</span> ${x.goal}</div>
+  <h3>그림으로 이해하기</h3>
+  <div class="figs">${F[cur].map(f=>`<figure class="fig${f.w?' wide':''}" style="margin:0"><div><h4>${f.t}</h4><span class="ref">교과서 ${f.r} 다시 그림 · ${f.p}쪽</span></div>${f.b}${f.c?`<p class="cap">${f.c}</p>`:''}</figure>`).join('')}</div>
+  <details class="terms"><summary>용어 한 줄 정리 펼치기</summary><div class="cons" style="margin-top:10px">${x.con.map(c=>`<div class="con"><b>${c[0]}</b><p>${c[1]}</p><em>교과서 ${c[2]}</em></div>`).join('')}</div></details>
+  <div class="grid2"><section>${cur<5?`<h3>개념 확인</h3>${quiz(Q.map((q,k)=>q.l===cur?k:-1).filter(k=>k>=0),'mini')}`:'<h3>개념 확인</h3><p class="small">6차시는 아래 단원 마무리 평가로 확인해요.</p>'}</section>
+  <section><h3>엔트리 실습</h3><div class="open"><a class="btn go" href="https://playentry.org/ws/new" target="_blank" rel="noopener">엔트리 열기</a><a class="btn" href="https://playentry.org/signin" target="_blank" rel="noopener">로그인</a></div>
+  <ol class="steps">${x.steps.map((s,j)=>`<li><label><input type="checkbox" id="s${cur}-${j}" ${S['s'+cur+'-'+j]?'checked':''}><span>${j+1}. ${s}</span></label></li>`).join('')}</ol>
+  ${x.code.length?`<div class="code"><b>블록 예시</b><div>${x.code.map(b=>`<div style="padding-left:${b[2]*28}px"><span class="blk ${b[0]}">${b[1]}</span></div>`).join('')}</div></div>`:''}</section></div>
+  ${tool(cur)}</div>`;
+  m.querySelectorAll('[data-key]').forEach(el=>{const v=S['f-'+el.dataset.key];if(v==null)return;if(el.type==='radio')el.checked=el.value===v;else el.value=v});
+  metro();
+  document.getElementById('prev').disabled=cur===0;
+  document.getElementById('next').disabled=cur===5;
+}
+
+function go(i){cur=Math.max(0,Math.min(5,i));if(location.hash!=='#lesson-'+(cur+1))history.replaceState(null,'','#lesson-'+(cur+1));render()}
+function fromHash(){const n=+(location.hash.match(/lesson-(\d)/)||[])[1];go(n?n-1:0)}
+
+async function copy(t,id){const el=document.getElementById(id);try{await navigator.clipboard.writeText(t);el.textContent='복사했어요. 원하는 곳에 붙여 넣으세요.'}catch(e){el.textContent='복사가 안 됐어요. 직접 드래그해서 복사해 주세요.'}}
+
+document.getElementById('metro').addEventListener('click',e=>{const b=e.target.closest('.st');if(b){go(+b.dataset.i);document.getElementById('lesson').scrollIntoView({block:'start'})}});
+document.getElementById('prev').addEventListener('click',()=>{go(cur-1);scrollTo(0,0)});
+document.getElementById('next').addEventListener('click',()=>{go(cur+1);scrollTo(0,0)});
+const M=document.getElementById('lesson');
+M.addEventListener('change',e=>{const t=e.target;
+  if(t.type==='checkbox'&&t.id.startsWith('s')){S[t.id]=t.checked;save();metro()}
+  else if(t.dataset.key){S['f-'+t.dataset.key]=t.value;save()}});
+M.addEventListener('input',e=>{const t=e.target;if(t.dataset.key&&t.type!=='radio'){S['f-'+t.dataset.key]=t.value;save()}});
+M.addEventListener('click',e=>{
+  const o=e.target.closest('.opt');
+  if(o){const q=o.closest('.q'),x=Q[+q.dataset.k],j=+o.dataset.j;
+    q.querySelectorAll('.opt').forEach(b=>b.classList.remove('ok','no'));
+    o.classList.add(j===x.a?'ok':'no');
+    q.dataset.r=j===x.a?'1':'0';
+    q.querySelector('.exp').textContent=(j===x.a?'정답! ':'다시 생각해 봐요. ')+(j===x.a?x.e:'');
+    const f=document.getElementById('final');
+    if(f&&f.contains(q))document.getElementById('score').textContent=`10문제 중 ${f.querySelectorAll('.q[data-r="1"]').length}문제 맞혔어요`;
+    return}
+  const c=e.target.closest('[data-copy]');
+  if(c){copy(REV[c.dataset.copy].join(', '),'cmsg');return}
+  if(e.target.id==='o-copy'){const g=k=>S['f-'+k]||'';copy(`사례: ${g('o-case')||document.getElementById('o-case').value}\n관점: ${g('o-view')}\n문제: ${g('o-p')}\n해결 방안: ${g('o-s')}\n근거: ${g('o-r')}`,'omsg')}
+});
+addEventListener('hashchange',fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>

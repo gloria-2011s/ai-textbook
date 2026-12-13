@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4단원 교과서 형광펜 보기</title>
+<meta name="claude:search" content="중학교 정보 4단원 인공지능 디지털 교과서 뷰어. 교과서 PDF를 열면 쪽마다 형광펜으로 강조된 부분이 보이고, 누르면 그 부분의 요약이 옆에 나온다. 차시별 목차, 엔트리 로그인과 새 작품 버튼, 실습 체크리스트가 함께 있다. 전자책 리더처럼 생겼다.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5b6470,#9aa4b2);--line:light-dark(#e3e6ea,#262c35);--card:light-dark(#f3f5f8,#161b22);--desk:light-dark(#dfe3e8,#05070a);--hl:#ffd400;--blue:#0a5cff;--green:#00a05a;--red:#e6261f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.15;margin:0}
+button,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.go{background:var(--green);border-color:var(--green);color:#fff}
+.btn.hl{background:var(--hl);border-color:var(--hl);color:#111}
+.btn:disabled{opacity:.4;cursor:default}
+.small{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:8px max(2vw,12px)}
+header strong{font-size:18px;font-weight:900}
+header nav{display:flex;flex-wrap:wrap;gap:8px}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+</style>
+<header><div class="in">
+  <strong>AI 디지털 교과서 · Ⅳ 인공지능</strong>
+  <nav>
+    <a class="btn" id="back" href="index.html" target="_blank" rel="noopener">AI 디지털 교과서로 돌아가기</a>
+    <label class="btn hl" for="file">교과서 PDF 열기</label><input type="file" id="file" accept="application/pdf">
+    <a class="btn" href="https://playentry.org/signin" target="_blank" rel="noopener">엔트리 로그인</a>
+    <a class="btn go" href="https://playentry.org/ws/new" target="_blank" rel="noopener">엔트리 새 작품</a>
+  </nav>
+</div></header>
+
+<style>
+#start{padding:clamp(24px,5vw,64px) max(5vw,16px);background:var(--desk);min-height:calc(100% - 62px)}
+#start .in{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+@media(max-width:860px){#start .in{grid-template-columns:minmax(0,1fr)}.book{width:min(80%,300px)}}
+#start h1{font-size:clamp(32px,5vw,50px);margin-bottom:14px}
+#start p{max-width:56ch;margin:0 0 18px}
+.drop{display:block;border:3px dashed var(--mute);border-radius:20px;padding:28px;background:var(--bg);text-align:center;cursor:pointer}
+.drop.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.drop b{display:block;font-size:20px;margin-bottom:6px}
+.book{position:relative;width:min(100%,360px);aspect-ratio:609/794;margin:auto;border-radius:6px 16px 16px 6px;background:var(--bg);box-shadow:0 20px 40px rgba(0,0,0,.18);padding:8% 9%;display:flex;flex-direction:column;gap:5%}
+.book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4%;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent);border-radius:6px 0 0 6px}
+.book i{display:block;height:3.2%;border-radius:4px;background:var(--line)}
+.book i.m{width:70%;background:color-mix(in srgb,var(--hl) 55%,transparent);position:relative}
+.book i.m::before{content:"1";position:absolute;left:-26px;top:50%;translate:0 -50%;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font:800 12px/20px Figtree,sans-serif;text-align:center}
+.book .tag{position:absolute;right:-8%;top:38%;width:72%;background:var(--bg);border:2px solid var(--blue);border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.book .tag b{display:block;font-size:16px}
+</style>
+<section id="start"><div class="in">
+  <div>
+    <h1>교과서를 열고, 형광펜을 눌러 보세요</h1>
+    <p>선생님이 나눠 준 <b>4단원 교과서 PDF</b>를 열면 교과서가 그대로 보여요. 노란 형광펜으로 칠한 부분을 누르면 그 내용을 쉽게 정리한 요약이 옆에 나와요.</p>
+    <label class="drop" id="drop" for="file"><b>여기를 눌러 PDF 고르기</b><span class="small">또는 PDF 파일을 이 상자로 끌어다 놓기 · 한 번 열면 이 컴퓨터에서는 다음에도 바로 열려요</span></label>
+    <p class="small" id="smsg" style="margin-top:12px" aria-live="polite"></p>
+  </div>
+  <div class="book" aria-hidden="true"><i style="width:45%;height:5%;background:var(--ink)"></i><i></i><i></i><i class="m"></i><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><div class="tag"><b>인공지능이란?</b>인간의 인지·학습·추론·판단 능력을 컴퓨터로 구현한 기술이에요.</div></div>
+</div></section>
+
+<style>
+#app{display:none;grid-template-columns:240px minmax(0,1fr) 340px;height:calc(100% - 62px)}
+#app.on{display:grid}
+#app.notoc{grid-template-columns:minmax(0,1fr) 340px}#app.notoc #toc{display:none}
+@media(max-width:800px){#app.notoc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1180px){#tocb{display:none}}
+@media(max-width:1180px){#app{grid-template-columns:minmax(0,1fr) 320px}#toc{display:none}}
+@media(max-width:800px){#app{grid-template-columns:minmax(0,1fr);height:auto}#panel{border-left:0;border-top:1px solid var(--line)}}
+#toc{overflow:auto;border-right:1px solid var(--line);padding:14px 12px}
+#toc h2{font-size:15px;margin:14px 6px 6px}
+#toc button{display:block;width:100%;text-align:left;min-height:40px;padding:6px 10px;border:0;border-radius:10px;background:none;cursor:pointer;font-size:15px}
+#toc button.cur{background:var(--card);font-weight:800}
+#toc .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--c)}
+#chsel{display:none;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+@media(max-width:1180px){#chsel{display:flex;gap:6px;overflow-x:auto}}
+#chsel button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--c);background:var(--bg);font-weight:700;cursor:pointer}
+#chsel button.cur{background:var(--c);color:#fff}
+</style>
+<div id="app">
+<aside id="toc"></aside>
+
+<style>
+#view{display:flex;flex-direction:column;background:var(--desk);min-height:0}
+#bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px;border-bottom:1px solid var(--line);background:var(--bg)}
+#bar .pg{display:flex;align-items:center;gap:6px;font-weight:700}
+#pnum{width:70px;min-height:40px;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+#bar .btn{min-height:40px;padding:0 14px}
+#scroller{flex:1;overflow:auto;padding:18px}
+#page{position:relative;margin:0 auto;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+#page canvas{display:block;width:100%;height:auto}
+.sp{position:absolute;border:0;padding:0;background:color-mix(in srgb,var(--hl) 42%,transparent);border-bottom:3px solid var(--hl);mix-blend-mode:multiply;cursor:pointer;border-radius:3px}
+.sp.cur{background:color-mix(in srgb,var(--hl) 70%,transparent);outline:3px solid var(--blue);outline-offset:2px}
+.pin{position:absolute;width:24px;height:24px;margin:-12px 0 0 -30px;border-radius:50%;background:var(--blue);color:#fff;font:800 13px/24px Figtree,sans-serif;text-align:center;border:0;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#page.off .sp,#page.off .pin{display:none}
+#loading{text-align:center;padding:40px;font-weight:700}
+</style>
+<section id="view">
+  <div id="chsel"></div>
+  <div id="bar">
+    <button class="btn" id="prev" type="button" aria-label="이전 쪽">이전</button>
+    <button class="btn" id="tocb" type="button" aria-pressed="true">목차</button>
+    <span class="pg"><input id="pnum" inputmode="numeric" aria-label="교과서 쪽 번호로 이동"> 쪽으로 <span id="plab" class="small"></span></span>
+    <button class="btn" id="next" type="button" aria-label="다음 쪽">다음</button>
+    <button class="btn" id="zout" type="button" aria-label="축소">−</button>
+    <button class="btn" id="zin" type="button" aria-label="확대">+</button>
+    <button class="btn hl" id="hlt" type="button" aria-pressed="true">형광펜 켜짐</button>
+  </div>
+  <p id="note" class="small" style="margin:0;text-align:center;padding:4px" aria-live="polite"></p>
+  <div id="scroller"><div id="loading">교과서를 여는 중…</div><div id="page"></div></div>
+</section>
+
+<style>
+#panel{border-left:1px solid var(--line);overflow:auto;padding:18px}
+.tabs{display:flex;gap:6px;margin-bottom:16px}
+.tabs button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--c);background:var(--c);color:#fff}
+.sum{border:2px solid var(--c);border-radius:16px;padding:16px;margin-bottom:16px}
+.sum .k{font-size:14px;color:var(--c);font-weight:800}
+.sum h3{font-size:22px;margin:4px 0 10px}
+.sum p{margin:0;font-size:17px}
+.sum b{background:color-mix(in srgb,var(--hl) 50%,transparent);padding:0 2px}
+.list{display:grid;gap:6px}
+.list button{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:left;cursor:pointer;font-size:15px}
+.list button .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font:800 13px/24px Figtree,sans-serif;text-align:center}
+.list button.cur{border-color:var(--blue);font-weight:800}
+.steps{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}
+.steps label{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--card);cursor:pointer;font-size:15px}
+.steps input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--c)}
+.steps input:checked+span{color:var(--mute);text-decoration:line-through}
+.empty{color:var(--mute);padding:14px;border-radius:12px;background:var(--card);margin-bottom:16px}
+</style>
+<aside id="panel">
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="t-sum" aria-selected="true">요약</button><button type="button" role="tab" id="t-lab" aria-selected="false">엔트리 실습</button></div>
+  <div id="pbody"></div>
+</aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js"></script>
+<script>
+{
+const SP=[{"p": 154, "q": "인공지능(AI: Artificial", "c": 0, "r": [0.5725, 0.6661, 0.2858, 0.0228], "t": "인공지능이란?", "s": "인간의 지적 능력인 <b>인지·학습·추론·판단</b>을 컴퓨팅 시스템으로 구현한 기술이에요. 한마디로 \"사람처럼 생각하는 기계\"를 만드는 기술이에요."}, {"p": 154, "q": "인간의 지능", "c": 1, "r": [0.0818, 0.8333, 0.8168, 0.0183], "t": "인간의 지능 4가지", "s": "인지: 사실을 분명히 알아봄 · 학습: 새 지식을 얻음 · 추론: 근거로 새 사실을 추측 · 판단: 기준에 따라 결정. AI는 이 네 가지를 흉내 내요."}, {"p": 155, "q": "약인공지능(weak AI)", "c": 0, "r": [0.1027, 0.345, 0.1552, 0.0202], "t": "약인공지능", "s": "특정한 일 하나만 잘하는 AI예요. AI 스피커, 바둑 AI처럼 <b>지금 우리 주변의 AI는 모두 약인공지능</b>이에요."}, {"p": 155, "q": "강인공지능(strong AI)", "c": 0, "r": [0.1027, 0.4187, 0.163, 0.0202], "t": "강인공지능", "s": "사람 수준의 지능을 갖추고 여러 분야의 복잡한 문제를 스스로 해결하는 AI예요. 영화 속 인간형 로봇이 예이고, 아직은 없어요."}, {"p": 156, "q": "그림 Ⅳ- 3", "c": 1, "r": [0.1264, 0.4518, 0.1809, 0.0207], "t": "인공지능의 4가지 특성", "s": "<b>인식</b>(데이터로 세상을 이해) → <b>학습</b>(데이터로 배움) → <b>추론</b>(새 사실을 추측) → <b>행동</b>(스스로 해결하고 결과를 만듦). 영화 추천 서비스에 대입해 보세요."}, {"p": 158, "q": "정해진 명령과 규칙에 따라", "c": 0, "r": [0.5728, 0.5856, 0.2134, 0.0228], "t": "기존 SW vs 인공지능 SW", "s": "기존 소프트웨어는 <b>사람이 정한 규칙</b>대로 처리해요. 인공지능 소프트웨어는 <b>데이터로 학습해 스스로 규칙</b>을 만들어요. 핵심은 \"규칙을 누가 만드느냐\"예요."}, {"p": 159, "q": "그림 Ⅳ- 5", "c": 1, "r": [0.1033, 0.5348, 0.4386, 0.0207], "t": "악성 댓글 차단 비교", "s": "기존 SW는 목록에 없는 새 혐오 표현을 못 막지만, AI SW는 새 표현을 학습해서 스스로 규칙을 고쳐 차단해요. 환경 변화에 <b>유연하게</b> 대처해요."}, {"p": 160, "q": "학습이란 새로운 사실을 예측하기", "c": 0, "r": [0.4196, 0.1399, 0.2677, 0.0228], "t": "학습이란?", "s": "새로운 사실을 예측하려고 <b>데이터에서 규칙성을 찾는 과정</b>이에요. 어떤 데이터를 주느냐에 따라 학습 방법이 나뉘어요."}, {"p": 160, "q": "정답이 있는 데이터로 학습하는 방법", "c": 0, "r": [0.119, 0.2813, 0.2281, 0.0189], "t": "지도학습", "s": "문제와 <b>정답(레이블)</b>을 함께 주고 학습시켜요. 그 뒤 새 문제의 답을 예측해요. 2차시 가위바위보 인식기가 지도학습이에요."}, {"p": 160, "q": "정답이 없는 데이터로 학습하는 방법", "c": 0, "r": [0.119, 0.487, 0.2281, 0.0189], "t": "비지도학습", "s": "정답 없이 데이터만 주면, 비슷한 특성끼리 <b>그룹으로 묶어요</b>. 닭과 비둘기를 이름 없이 두 무리로 나누는 식이에요."}, {"p": 160, "q": "보상을 제공하여 학습하는 방법", "c": 0, "r": [0.119, 0.6925, 0.1977, 0.0189], "t": "강화 학습", "s": "행동할 때마다 <b>상(+)과 벌(−)</b>을 주면, 여러 번 시도하며 보상이 가장 큰 방법을 찾아요. 게임 AI가 대표적이에요."}, {"p": 161, "q": "그림 Ⅳ- 7", "c": 1, "r": [0.1405, 0.4643, 0.25, 0.0207], "t": "인공지능 시스템의 구성 원리", "s": "<b>데이터 → 학습 → 모델 생성</b>, 그리고 <b>새로운 데이터 → 모델 → 결과 출력</b>. 모델은 한 번 만들면 새 데이터에 계속 쓸 수 있어요."}, {"p": 161, "q": "인공지능 학습으로 만들어진", "c": 0, "r": [0.7237, 0.158, 0.1623, 0.0176], "t": "인공지능 모델", "s": "데이터를 학습해서 만들어진 알고리즘이나 프로그램이에요. 엔트리의 [모델 학습하기]를 누르면 생기는 것이 바로 모델이에요."}, {"p": 161, "q": "그림 Ⅳ- 8", "c": 1, "r": [0.1213, 0.892, 0.2789, 0.0207], "t": "AI로 문제를 해결하는 6단계", "s": "① 문제 발견·정의 ② 데이터 수집·분류 ③ <b>인공지능 모델 생성</b> ④ 알고리즘 설계 ⑤ 프로그래밍 ⑥ 실행 및 평가. 단원 평가에 자주 나와요."}, {"p": 166, "q": "인공지능이 학습할 데이터가 적절하지", "c": 0, "r": [0.4291, 0.6352, 0.2996, 0.0228], "t": "데이터가 중요한 이유", "s": "잘못되거나 부족한 데이터로 배우면 <b>잘못된 결과를 내는 모델</b>이 만들어져요. 데이터는 AI 성능과 바로 이어져요."}, {"p": 166, "q": "그림 Ⅳ- 9", "c": 1, "r": [0.3121, 0.8929, 0.3006, 0.0207], "t": "초록 삼각형, 분홍 사각형", "s": "초록 삼각형과 분홍 사각형만 배운 AI는 <b>모양 대신 색</b>으로 구분해서, 분홍 삼각형을 사각형이라고 틀려요. 3차시 실험에서 직접 확인해요."}, {"p": 166, "q": "레이블(label)", "c": 0, "r": [0.0632, 0.5506, 0.0908, 0.0183], "t": "레이블", "s": "데이터가 무엇인지 알려 주는 정보예요. 사진에 붙인 \"개\", \"고양이\" 같은 이름표가 레이블이에요."}, {"p": 167, "q": "훈련 데이터(training data)", "c": 0, "r": [0.0865, 0.7709, 0.1951, 0.0202], "t": "훈련 데이터와 테스트 데이터", "s": "<b>훈련 데이터</b>는 공부하는 문제집, <b>테스트 데이터</b>는 처음 보는 시험지예요. 테스트 데이터는 학습에 쓰지 않아야 정확도를 제대로 잴 수 있어요."}, {"p": 168, "q": "데이터 수집할 때 유의 사항", "c": 0, "r": [0.5167, 0.1305, 0.175, 0.0189], "t": "데이터 수집 유의 사항 5가지", "s": "① 충분한 양 ② 높은 품질 ③ 다양한 상황 ④ 레이블 간 균형 ⑤ 개인정보·저작권 등 법과 윤리 지키기."}, {"p": 168, "q": "그림 Ⅳ- 10", "c": 1, "r": [0.3124, 0.6703, 0.2695, 0.0207], "t": "수집과 분류 과정", "s": "데이터 수집 → 레이블별 분류 → 훈련 / 테스트 데이터로 나누기. 보통 <b>8:2</b>나 <b>7:3</b>으로 나눠요."}, {"p": 170, "q": "그림 Ⅳ- 11", "c": 1, "r": [0.0789, 0.8929, 0.3475, 0.0207], "t": "모델 생성 4단계", "s": "데이터 준비 → 모델 선정 → <b>모델 훈련 및 개선</b> → 모델 적용 및 관리. 세 번째 단계는 테스트하고 데이터를 고치며 반복해요."}, {"p": 171, "q": "그림 Ⅳ- 12", "c": 1, "r": [0.1011, 0.6422, 0.3423, 0.0207], "t": "엔트리에서 모델 만들기", "s": "① 모델 이름 입력 ② 레이블 이름과 훈련 데이터 입력 ③ [모델 학습하기] 클릭 ④ 테스트 데이터로 평가. 4~5차시 실습 순서와 같아요."}, {"p": 171, "q": "인공지능 모델 활용 블록", "c": 0, "r": [0.1794, 0.74, 0.1498, 0.0183], "t": "모델 활용 블록 4개", "s": "학습한 모델로 분류하기 · 분류 결과 · ○○에 대한 신뢰도 · 분류 결과가 ○○인가?. 조건문에는 마지막 블록을 가장 많이 써요."}, {"p": 172, "q": "컴퓨터 비전", "c": 0, "r": [0.0632, 0.1505, 0.0798, 0.0183], "t": "컴퓨터 비전", "s": "사람의 눈처럼 컴퓨터가 <b>이미지나 영상에서 의미 있는 정보</b>를 뽑아내는 기술이에요. 얼굴 인식, 무인 매장에 쓰여요."}, {"p": 173, "q": "신뢰도는 일반적으로", "c": 0, "r": [0.7237, 0.1003, 0.1248, 0.0176], "t": "신뢰도", "s": "AI가 분류 결과를 <b>얼마나 확신하는지</b> 나타내는 값이에요. 기준값(예: 0.8)보다 낮으면 \"인식하지 못함\"으로 처리하면 틀린 답을 줄일 수 있어요."}, {"p": 174, "q": "그림 Ⅳ- 18", "c": 1, "r": [0.3174, 0.8911, 0.3456, 0.0207], "t": "텍스트 모델 만들기", "s": "긍정·부정·중립 문장을 클래스별로 넣고 학습시켜요. 사람의 글을 이해하는 기술을 <b>자연어 처리</b>라고 해요. 4차시 실습이에요."}, {"p": 176, "q": "그림 Ⅳ- 21", "c": 1, "r": [0.3104, 0.5917, 0.4646, 0.0207], "t": "소리 모델 만들기", "s": "강아지·고양이 울음소리를 클래스별로 녹음해 학습시켜요. 교실 소음이 섞이면 정확도가 떨어지니 조용한 곳에서 녹음해요."}, {"p": 177, "q": "인공지능 무인 결제 프로그램 구현하기", "c": 0, "r": [0.2459, 0.5256, 0.2541, 0.0195], "t": "무인 결제 프로그램", "s": "물건 사진으로 이미지 모델을 만들고, 분류 결과에 따라 <b>변수 총금액</b>에 가격을 더해요. 5차시 실습이에요."}, {"p": 178, "q": "그림 Ⅳ- 24", "c": 1, "r": [0.3232, 0.8929, 0.365, 0.0207], "t": "AI로 해결하기 쉬운 문제", "s": "<b>데이터가 많은 문제</b> · <b>여러 변수 속 최선을 찾는 문제</b> · <b>예측·분류하는 문제</b>. 사람이 규칙을 다 쓰기 어려운 이미지·언어 처리가 대표적이에요."}, {"p": 179, "q": "주사위를 던졌을 때", "c": 0, "r": [0.2066, 0.7553, 0.1274, 0.0189], "t": "해결할 수 없는 문제", "s": "주사위 결과에는 데이터에서 찾을 <b>규칙이 없어서</b> AI도 예측할 수 없어요. 반대로 언어의 의미 이해는 데이터가 많아 AI로 해결할 수 있어요."}, {"p": 179, "q": "그림 Ⅳ- 25", "c": 1, "r": [0.1003, 0.6279, 0.3553, 0.0207], "t": "사회 문제 해결 사례", "s": "범죄 예방 CCTV(이미지), 악성 댓글 차단(텍스트), 질병 예측(유전자 데이터), 불법 벌목 감지(소리). 우리가 배운 분류가 이렇게 쓰여요."}, {"p": 184, "q": "그림 Ⅳ- 26", "c": 1, "r": [0.3069, 0.8929, 0.1638, 0.0207], "t": "데이터 윤리", "s": "데이터를 모으고 쓸 때 지킬 규범: <b>개인정보 보호</b> · 출처가 분명한 데이터 · 안전한 관리와 목적 외 사용 금지 · <b>다양성과 대표성</b>."}, {"p": 185, "q": "데이터 편향의 원인", "c": 0, "r": [0.7237, 0.1508, 0.1211, 0.0183], "t": "데이터 편향", "s": "한쪽으로 치우친 데이터로 배운 AI는 <b>치우친 결과</b>를 내요. 원인은 개발자의 의도, 대표성 부족, 데이터 속 과거의 편견이에요."}, {"p": 185, "q": "그림 Ⅳ- 27", "c": 1, "r": [0.1006, 0.511, 0.1759, 0.0207], "t": "흰 가운 = 의사? 간호사?", "s": "옷이 같아도 성별에 따라 다르게 판단하는 AI는 데이터 속 <b>사회적 편견</b>을 그대로 배운 거예요."}, {"p": 186, "q": "COMPAS 알고리즘 사례", "c": 0, "r": [0.1833, 0.3011, 0.1598, 0.0189], "t": "이루다와 COMPAS", "s": "<b>이루다</b>: 동의 없이 모은 대화로 학습해 개인정보 유출(법적 문제). <b>COMPAS</b>: 인종에 따라 재범 위험을 다르게 판정(사회적 문제)."}, {"p": 188, "q": "그림 Ⅳ- 28", "c": 1, "r": [0.0764, 0.8929, 0.2709, 0.0207], "t": "AI가 만든 사회 문제", "s": "일자리 대체, 전쟁 무기, AI 창작물의 저작권처럼 <b>경험한 적 없는</b> 법적·사회적·윤리적 문제가 생기고 있어요."}, {"p": 189, "q": "그림 Ⅳ- 29", "c": 1, "r": [0.1277, 0.86, 0.3406, 0.0207], "t": "3대 원칙과 10대 요건", "s": "AI는 <b>인간성을 위한 인공지능</b>을 지향해요. 3대 원칙: 인간 존엄성 · 사회의 공공선 · 기술의 합목적성. 이를 지키기 위한 10대 핵심 요건이 있어요."}, {"p": 190, "q": "그림 Ⅳ- 30", "c": 1, "r": [0.076, 0.518, 0.2713, 0.0207], "t": "AI의 사회적 역할", "s": "경제적 이익만이 아니라 빈곤 퇴치, 환경 보호, 소통처럼 <b>공동체 발전</b>에 기여하는 방향으로 발전해야 해요."}];
+const CH=[
+{n:1,t:'인공지능의 개념과 특성',a:150,b:159,c:'#e6261f',steps:['[인공지능 블록 불러오기]에서 음성 인식, 번역, 읽어주기를 추가해요','시작하기 → 음성 인식하기 → 번역한 값 말하기 → 읽어주기 순서로 통역기를 만들어요','한국어로 말해서 실행해 보세요','인식·추론·행동이 각각 어느 블록인지 적어요']},
+{n:2,t:'인공지능의 학습과 시스템',a:160,b:163,c:'#0a5cff',steps:['[인공지능 모델 학습하기] → 분류: 이미지를 골라요','클래스 3개(가위, 바위, 보)를 만들어요','웹캠으로 클래스마다 손 사진을 여러 장 찍어요','모델을 학습시키고 손 모양으로 테스트해요','계속 반복하기 안에 학습한 모델로 분류하기 → 분류 결과 말하기를 넣어요']},
+{n:3,t:'데이터의 중요성',a:164,b:169,c:'#ffb400',steps:['초록 삼각형 8장, 분홍 사각형 8장을 그려 모델 A를 학습시켜요','분홍 삼각형, 초록 사각형으로 테스트하고 결과를 적어요','색을 섞은 도형으로 모델 B를 학습시켜요','같은 도형으로 모델 B를 테스트하고 A와 비교해요']},
+{n:4,t:'데이터로 만드는 AI 시스템',a:170,b:176,c:'#00a05a',steps:['분류: 텍스트 모델을 골라 긍정·부정·중립 클래스를 만들어요','클래스마다 리뷰 문장을 넣고 학습시켜요','학습에 안 쓴 문장 5개로 테스트해요','대답을 학습한 모델로 분류하기 → 만일 분류 결과가 긍정인가? 로 프로그램을 만들어요','틀린 문장이 있으면 데이터를 보완해 다시 학습해요']},
+{n:5,t:'AI로 문제 해결하기',a:177,b:181,c:'#e6261f',steps:['물건 3개와 가격을 정해요','물건 사진으로 이미지 모델을 만들고 물건 없음 클래스도 넣어요','변수 총금액을 만들어요','신뢰도가 기준값 이상이면 총금액에 가격을 더하게 만들어요','잘못 계산된 경우의 원인을 찾아요']},
+{n:6,t:'인공지능 윤리',a:182,b:195,c:'#0a5cff',steps:['3차시 도형 실험을 사람 얼굴에 적용하면 어떤 문제가 생길지 생각해요','187쪽 또는 191쪽 사례를 골라요','법적·사회적·윤리적 관점 중 하나로 문제와 해결 방안을 써요']}];
+SP.forEach((s,i)=>s.i=i);
+const $=id=>document.getElementById(id);
+const chOf=p=>CH.find(c=>p>=c.a&&p<=c.b)||(p>195?CH[5]:CH[0]);
+let pdf=null,PG=[],cur=1,sel=null,zoom=1,tab='sum',hl=true,S={},tok=0;
+try{S=JSON.parse(localStorage.getItem('aitb2')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('aitb2',JSON.stringify(S))}catch(e){}};
+const bookOf=i=>{for(let k=i;k>=1;k--){if(PG[k]&&PG[k].nums.length)return PG[k].nums[0]}return 150};
+const label=i=>PG[i]&&PG[i].nums.length?PG[i].nums.join('–')+'쪽':(i+'번째 장');
+
+async function scan(){
+  PG=[];
+  for(let i=1;i<=pdf.numPages;i++){
+    $('smsg').textContent=`교과서 쪽 번호를 읽는 중… ${i}/${pdf.numPages}`;$('loading').textContent=$('smsg').textContent;
+    const pg=await pdf.getPage(i),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent();
+    const items=[],chars=[];
+    tc.items.forEach(it=>{if(!it.str)return;const[a,b,c,d,e,f]=it.transform,h=Math.hypot(c,d)||it.height||10;
+      const r=vp.convertToViewportRectangle([e,f-h*0.25,e+it.width,f+h*0.95]);
+      const box={x:Math.min(r[0],r[2])/vp.width,y:Math.min(r[1],r[3])/vp.height,w:Math.abs(r[2]-r[0])/vp.width,h:Math.abs(r[3]-r[1])/vp.height,s:it.str};
+      const k=items.push(box)-1;[...it.str].forEach((ch,ci)=>{if(/\s/.test(ch))return;if(ch==='Ⅳ'){chars.push({c:'I',k,ci},{c:'V',k,ci})}else chars.push({c:ch,k,ci})})});
+    const nums=items.filter(b=>/^\s*1\d\d\s*$/.test(b.s)&&b.y>0.88).map(b=>+b.s.trim()).filter(n=>n>=150&&n<=195).sort((a,b)=>a-b);
+    PG[i]={items,chars,str:chars.map(x=>x.c).join(''),nums:[...new Set(nums)]};
+  }
+  const miss=[];
+  SP.forEach(s=>{s.pi=0;s.r=null;
+    let cand=[];for(let i=1;i<PG.length;i++)if(PG[i].nums.includes(s.p))cand.push(i);
+    if(!cand.length)cand=PG.map((_,i)=>i).filter(i=>i>0);
+    const q=s.q.replace(/\s/g,'').replace(/Ⅳ/g,'IV');
+    for(const i of cand){const r=find(PG[i],q,s.c);if(r){s.pi=i;s.r=r;break}}
+    if(!s.r){s.pi=cand[0]||1;miss.push(s.t)}});
+  return miss;
+}
+
+function find(P,q,cap){
+  const hits=[];let at=P.str.indexOf(q);
+  while(at>=0){hits.push(at);at=P.str.indexOf(q,at+1)}
+  if(!hits.length)return null;
+  const boxes=hits.map(h=>{const A=P.chars[h],B=P.chars[h+q.length-1];let r=null;
+    for(let k=A.k;k<=B.k;k++){const it=P.items[k],n=[...it.s].length||1;
+      let x0=it.x,x1=it.x+it.w;if(k===A.k)x0=it.x+it.w*A.ci/n;if(k===B.k)x1=it.x+it.w*(B.ci+1)/n;
+      const b={x:x0,y:it.y,x2:x1,y2:it.y+it.h};r=r?{x:Math.min(r.x,b.x),y:Math.min(r.y,b.y),x2:Math.max(r.x2,b.x2),y2:Math.max(r.y2,b.y2)}:b}
+    return r});
+  let r=cap?boxes.sort((a,b)=>b.y-a.y)[0]:boxes[0];
+  if(cap){P.items.forEach(it=>{const cy=it.y+it.h/2;if(cy>r.y&&cy<r.y2&&it.x>=r.x-0.01&&it.x<r.x+0.45){r.x2=Math.max(r.x2,it.x+it.w)}})}
+  const px=0.006,py=0.003;return[r.x-px,r.y-py,r.x2-r.x+2*px,r.y2-r.y+2*py];
+}
+
+function toc(){
+  const b=bookOf(cur);
+  $('toc').innerHTML=CH.map(c=>`<h2 style="--c:${c.c}"><span class="dot"></span>${c.n}차시 · ${c.t}</h2>`+SP.filter(s=>s.p>=c.a&&s.p<=c.b).map(s=>`<button type="button" data-s="${s.i}" class="${sel===s.i?'cur':''}">${s.t} <span class="small">${s.p}쪽${s.r?'':' · 위치 못 찾음'}</span></button>`).join('')).join('');
+  const ch=chOf(b);
+  $('chsel').innerHTML=CH.map(c=>{const s=SP.find(x=>x.p>=c.a&&x.p<=c.b);return `<button type="button" style="--c:${c.c}" data-s="${s?s.i:0}" class="${c===ch?'cur':''}">${c.n}차시</button>`}).join('');
+}
+
+function panel(){
+  const ch=chOf(bookOf(cur));$('panel').style.setProperty('--c',ch.c);
+  $('t-sum').setAttribute('aria-selected',tab==='sum');$('t-lab').setAttribute('aria-selected',tab==='lab');
+  const here=SP.filter(s=>s.pi===cur&&s.r);
+  if(tab==='sum'){
+    const s=sel!=null?SP[sel]:null;
+    $('pbody').innerHTML=(s?`<div class="sum"><div class="k">${chOf(s.p).n}차시 · 교과서 ${s.p}쪽</div><h3>${s.t}</h3><p>${s.s}</p>${s.r?'':'<p class="small" style="margin-top:8px">이 PDF에서는 형광펜 위치를 찾지 못했어요. 요약만 보여 줄게요.</p>'}</div>`:`<div class="empty">${here.length?'교과서의 노란 형광펜이나 파란 번호를 눌러 보세요.':'이 쪽에는 형광펜이 없어요. 다음 쪽으로 넘겨 보세요.'}</div>`)
+    +(here.length?`<h3 style="font-size:17px;margin-bottom:8px">이 쪽의 강조 ${here.length}개</h3><div class="list">${here.map((x,k)=>`<button type="button" data-s="${x.i}" class="${sel===x.i?'cur':''}"><span class="n">${k+1}</span>${x.t}</button>`).join('')}</div>`:'');
+  }else{
+    $('pbody').innerHTML=`<div class="sum"><div class="k">${ch.n}차시 실습</div><h3>${ch.t}</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn go" href="https://playentry.org/ws/new" target="_blank" rel="noopener">엔트리 열기</a><a class="btn" href="https://playentry.org/signin" target="_blank" rel="noopener">로그인</a></div></div><ol class="steps">${ch.steps.map((t,j)=>`<li><label><input type="checkbox" id="c${ch.n}-${j}" ${S['c'+ch.n+'-'+j]?'checked':''}><span>${j+1}. ${t}</span></label></li>`).join('')}</ol><p class="small">교과서 창은 Windows + ←, 엔트리 창은 Windows + → 를 누르면 나란히 볼 수 있어요.</p>`;
+  }
+}
+
+async function render(){
+  if(!pdf||!PG.length)return;
+  const my=++tok;
+  $('pnum').value=PG[cur].nums[0]||'';$('plab').textContent=label(cur);$('prev').disabled=cur<=1;$('next').disabled=cur>=pdf.numPages;
+  const pg=await pdf.getPage(cur);if(my!==tok)return;
+  const v0=pg.getViewport({scale:1}),box=$('scroller').clientWidth-36;
+  const fit=v0.width>v0.height?1400:900,w=Math.max(280,Math.min(box,fit)*zoom),sc=w/v0.width,dpr=Math.min(window.devicePixelRatio||1,2);
+  const vp=pg.getViewport({scale:sc*dpr}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+  await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;if(my!==tok)return;
+  const P=$('page');P.style.width=w+'px';P.innerHTML='';P.appendChild(cv);
+  SP.filter(s=>s.pi===cur&&s.r).forEach((s,k)=>{const[x,y,ww,hh]=s.r;
+    P.insertAdjacentHTML('beforeend',`<button type="button" class="sp${sel===s.i?' cur':''}" data-s="${s.i}" aria-label="${s.t} 요약 보기" style="left:${x*100}%;top:${y*100}%;width:${ww*100}%;height:${hh*100}%"></button><button type="button" class="pin" data-s="${s.i}" aria-label="${s.t}" style="left:${Math.max(x*100,3)}%;top:${(y+hh/2)*100}%">${k+1}</button>`)});
+  $('loading').style.display='none';
+}
+
+function go(i,keep){
+  if(!pdf)return;i=Math.max(1,Math.min(pdf.numPages,i|0));
+  if(i!==cur&&!keep)sel=null;cur=i;
+  if(location.hash!=='#p'+i)history.replaceState(null,'','#p'+i);
+  render();toc();panel();
+  $('back').href='index.html#lesson-'+chOf(bookOf(cur)).n;
+}
+const toBook=n=>{for(let i=1;i<PG.length;i++)if(PG[i].nums.includes(n))return i;return 0};
+function pick(i){const s=SP[i];sel=i;tab='sum';
+  if(s.pi!==cur)go(s.pi,1);else{document.querySelectorAll('.sp').forEach(b=>b.classList.toggle('cur',+b.dataset.s===i));toc();panel()}
+  if(innerWidth<=800)$('panel').scrollIntoView({block:'start'})}
+
+async function open(buf,remember){
+  try{
+    if(!window.pdfjsLib)throw new Error('lib');
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+    pdf=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;
+  }catch(e){$('smsg').textContent=e.message==='lib'?'교과서를 보여 주는 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.':'PDF를 열지 못했어요. 4단원 교과서 PDF가 맞는지 확인해 주세요.';return}
+  if(remember)idb('put',buf);
+  $('start').style.display='none';$('app').classList.add('on');$('loading').style.display='block';
+  const miss=await scan();
+  $('note').textContent=miss.length===SP.length?'이 PDF에서 4단원 쪽 번호와 글자를 찾지 못했어요. 형광펜 없이 교과서만 보여 줘요.':miss.length?`형광펜 ${SP.length-miss.length}개를 찾았어요.`:'';
+  const h=+(location.hash.match(/^#p(\d+)$/)||[])[1],bk=+(location.hash.match(/^#b(\d+)$/)||[])[1];
+  go(bk?(toBook(bk)||1):(h||toBook(154)||1));
+}
+
+function idb(op,val){return new Promise(res=>{try{const r=indexedDB.open('aitb',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>res(null);
+  r.onsuccess=()=>{try{const t=r.result.transaction('f',op==='put'?'readwrite':'readonly').objectStore('f');const q=op==='put'?t.put(val,'pdf'):t.get('pdf');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}})}
+
+const read=f=>{if(!f)return;if(f.type&&f.type!=='application/pdf'){$('smsg').textContent='PDF 파일만 열 수 있어요.';return}$('smsg').textContent='여는 중…';pdf=null;PG=[];f.arrayBuffer().then(b=>open(b,true))};
+$('file').addEventListener('change',e=>{read(e.target.files[0]);e.target.value=''});
+const dz=$('drop');
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>read(e.dataTransfer.files[0]));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b&&PG.length)pick(+b.dataset.s)});
+$('tocb').addEventListener('click',e=>{const on=$('app').classList.toggle('notoc');e.target.setAttribute('aria-pressed',!on);render()});
+$('prev').addEventListener('click',()=>go(cur-1));$('next').addEventListener('click',()=>go(cur+1));
+$('pnum').addEventListener('change',e=>{const i=toBook(+e.target.value);if(i)go(i);else render()});
+$('zin').addEventListener('click',()=>{zoom=Math.min(2,zoom+.25);render()});$('zout').addEventListener('click',()=>{zoom=Math.max(.5,zoom-.25);render()});
+$('hlt').addEventListener('click',e=>{hl=!hl;$('page').classList.toggle('off',!hl);e.target.textContent=hl?'형광펜 켜짐':'형광펜 꺼짐';e.target.setAttribute('aria-pressed',hl);e.target.classList.toggle('hl',hl)});
+$('t-sum').addEventListener('click',()=>{tab='sum';panel()});$('t-lab').addEventListener('click',()=>{tab='lab';panel()});
+$('panel').addEventListener('change',e=>{const t=e.target;if(t.type==='checkbox'){S[t.id]=t.checked;save()}});
+document.addEventListener('keydown',e=>{if(!pdf||e.target.matches('input'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+addEventListener('hashchange',()=>{const h=+(location.hash.match(/^#p(\d+)$/)||[])[1];if(h&&h!==cur)go(h)});
+const ro=new ResizeObserver(()=>render());ro.observe($('scroller'));
+idb('get').then(b=>{if(b)open(b,false)});
+}
+</script>
+</body>
+</html>
