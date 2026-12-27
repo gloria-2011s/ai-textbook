@@ -297,7 +297,8 @@ function render(){
   <div class="figs">${F[cur].map(f=>`<figure class="fig${f.w?' wide':''}" style="margin:0"><div><h4>${f.t}</h4><span class="ref">교과서 ${f.r} 다시 그림 · ${f.p}쪽</span></div>${f.b}${f.c?`<p class="cap">${f.c}</p>`:''}</figure>`).join('')}</div>
   <details class="terms"><summary>용어 한 줄 정리 펼치기</summary><div class="cons" style="margin-top:10px">${x.con.map(c=>`<div class="con"><b>${c[0]}</b><p>${c[1]}</p><em>교과서 ${c[2]}</em></div>`).join('')}</div></details>
   <div class="grid2"><section>${cur<5?`<h3>개념 확인</h3>${quiz(Q.map((q,k)=>q.l===cur?k:-1).filter(k=>k>=0),'mini')}`:'<h3>개념 확인</h3><p class="small">6차시는 아래 단원 마무리 평가로 확인해요.</p>'}</section>
-  <section><h3>엔트리 실습</h3><div class="open"><a class="btn go" href="https://playentry.org/ws/new" target="_blank" rel="noopener">엔트리 열기</a><a class="btn" href="https://playentry.org/signin" target="_blank" rel="noopener">로그인</a></div>
+  <section><h3>엔트리 실습</h3><div class="open"><a class="btn go" href="https://playentry.org/ws/new" target="_blank" rel="noopener">엔트리 열기</a><a class="btn" href="https://playentry.org/signin" target="_blank" rel="noopener">로그인</a>${cur===2?`<a class="btn blue" href="https://github.com/gloria-2011s/ai-textbook/raw/main/data/lesson3-shapes.zip" target="_blank" rel="noopener">도형 데이터 다운로드</a>`:''}</div>
+  ${cur===2?'<p class="small" style="margin:-6px 0 14px">모델 A·B 훈련 이미지 32장 + 테스트 이미지 4장 (zip). 압축을 풀고 폴더별로 엔트리에 올려요.</p>':''}
   <ol class="steps">${x.steps.map((s,j)=>`<li><label><input type="checkbox" id="s${cur}-${j}" ${S['s'+cur+'-'+j]?'checked':''}><span>${j+1}. ${s}</span></label></li>`).join('')}</ol>
   ${x.code.length?`<div class="code"><b>블록 예시</b><div>${x.code.map(b=>`<div style="padding-left:${b[2]*28}px"><span class="blk ${b[0]}">${b[1]}</span></div>`).join('')}</div></div>`:''}</section></div>
   ${tool(cur)}</div>`;
